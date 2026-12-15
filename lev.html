@@ -86,6 +86,10 @@ details.full>summary::before{content:"▸"}details.full[open]>summary::before{co
 .cards .r1,.cards .r2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .cards .r1 small,.cards .r2 small{color:var(--mute);font-size:12px}.cards .r2{margin-top:2px;font-variant-numeric:tabular-nums}
 .cards .r2 b{font-size:16px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.seg button{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);font-weight:600}
+.hbx{cursor:pointer}.hbx.on{background:var(--th)}
 footer{max-width:1100px;margin:auto;padding:0 16px 40px;text-align:center}
 #lock{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--mute);font-size:14px;cursor:pointer}
 @media (max-width:640px){
@@ -101,13 +105,13 @@ footer{max-width:1100px;margin:auto;padding:0 16px 40px;text-align:center}
 </style></head><body>
 <noscript><p style="padding:16px">此頁需要啟用 JavaScript 才能解密。</p></noscript>
 <div id="gate"><form id="f">
-<h1>每日複盤</h1><p>建置 2026-12-15 13:40</p>
+<h1>每日複盤</h1><p>建置 2026-12-15 14:02</p>
 <input type="password" id="pw" placeholder="密碼" aria-label="密碼" autocomplete="current-password" autofocus>
 <label><input type="checkbox" id="rm">在這台裝置記住</label>
 <button>解鎖</button><div id="err" role="alert"></div></form></div>
 <div id="app" hidden></div>
 <script>
-const P={"s": "hozC4L0eQedZZYYZ9lgrxw==", "i": "Wjasv88NVtx+2JD2", "c": "Swy++jC680fvmeVSyb126qfQduShUwb7n8yHHOevWeCuooN/ahNrCcBGxrjRaK9vkS3q8tAfxETqsipYrkj+BmViFMCTtFCx7TSmTkUhbB2AF3AQ/VZ5rYUvbpl9Zm/YUq0ssRupV1kBV47tpBAIIYwiqHIIseBlGi0+efTuPgEP11zqtyy1dG3gfCf1EQj+r1qAAj8wh+xtUDoN3967+XIozK8VPYd3MQR2Xs+VVjkLxcwsZe0XEgVp/7Qx39PwYKEeSTpsVzPnC1M1BrTJtXbEC05XDdjZm25doATxQxf/2KU71j5cCwo7Rg6Ll/vP7mE7Wtq+4G/jpXs8KsIdOBjbCMC4nlylJNyArCGmoIkoK4xCzX8DzYiT9+KVTF6MCZ3dFNlkgapYvjaHIrrmXkid9Kz5qcDIJBip//PGK0WxEF1RGpNwxkK/cTEERpB/AnENdYchB92yhxoLuTNTQLl+rM8cjLvaOXiA0fDOtQ5pf0uC1sjhRYBr1W8vcd9OI+Hk0odVDDGnlVdLAUmxMu3YkYyJo+ilYRORAuAmG4VogAEomhiN6aIsrXjUC+RoKiSe06fn3zIZZD+hCkZbtuiN0l6lRa+71TX/WhE4uzukbJZ9i50DlFISyuP+jivofpY6XhUy3wl05Nn5/oMX2ItVhTFw2FIOiTlwz5qOtFR6BXzG9LGEV2UFYE/pO6J5glI5Fz3dF8rqBhhvXMe6NKlId/JsisSRqFqbZQrYl0mRAS5sqwQ0YeM8CAhXbZymtfts+Hs+a5/DzxadDwLqnaRXkrF1e/48YudQ4d0S0v+rWE/PvspdE6p+nUcu8VHl/+xl7uoYeX938alshZd8emzSPkdJr2RJ7yC5tQRhLiR73hjcJYcyHlwucfhs/3J9VyaUpTq8ZnI6zQtobSAgrOCf4Utunp4TDcaVnrcfp2pwsl0XrDnqW1SbapEkYTU5J9lYT0ou+P629ui2R81GwVKo8kGw7wl2cG9I1/Bjnsr61cePcL/MUPZfYFi+CIL0F3QoZbxwrSWJb2Zub9g1J5om6K/5ZDr3wWnQxdb+ZADwQJooDkHZvETn1iV9ap9MSxdtfDwLt4fDcdfqOt4ag1VvMeL6/lBzAsY9bkTwGqK9ONXhAUYdsZ/+9RCxr0LmkxcPaRSLL90zGhN2T2ug82AfJjpjailE2xxs7OHPP51WCvzTRCeJLS4cRUMrORAdjxXIeEFV82kSLXEJR7eUA00xP6DXSdpfQMiuwUDYqW67gm9x4tu3YJeHu14OPbDW7amYSsPitD8Ri4ky/GNxofTSFllcwRe0A5OERImYe/G5YJVuBZypSu+wDsjrpEeue2icRPe+zTFPdPn+2Vg7vB9atxwEIJGVt76mKsqwsjUJ5IkT4wQtl2nun33WLsVg+OPSUSJ4bM0Be8NO4a48rxLGS2Ne0mG0D7pisoZnjZMmIGz1YXBH03gcqIVmbFVpNvQQto+J63qgApsRbOCWz9wpUTMtCMA="};
+const P={"s": "cpPhT/wopbV/3tbpYR+I7g==", "i": "75ahQpMWFER9OTiX", "c": "KslN+gv4l5ZtEX7uUSdA61IKJf9fPxPiqMI/mlYAkac/1s4U2KCGIBuvHNMGE73MB91FFHsY7T0lhKlJYixmfUO3KkU/xnXb4gkAeocdQCeAopgt3L7AicID49wrHms4cg5gZ6ixotA3tR22VBvtqP/jxDI5Hzq9uGmAN+GLoSdRpA/gkmZAXOO+09Hg3cjSC31TdCuEfRq7Jav6a/Xm8v2CTqrs9PH3iwlDeCfpEco15bM59RbE8UZb/AGGYGwcU79XQi6Gm8mECrqjJcf6qmey7Tt+1YWUtob0UKuYbPAyWfXoJ8EKY4M6BvP/mVbcZYDtMrjXGHHgi7wALRc5bx+Wd7sdMSWAE49rGJQLZxYxiiiGvwIfrXKqBvmSmJbyXz+Mh9Xl2GmkNPxw3YIZbaMdwj6nTSPuh6VypsZUAiO2gMY1V5AdWMHnCRtNza2Pj5XKOw4+aQJnSlrF23Q6UKPt9XNRG/y8OgWZYwyj/ULfaUurI0aogc6F/Y5Kio+vvuYvbZIFa7B5sjCI4VGvlzzpEwaqRjUZ76XQzoWLtUcff4fcwL5qw9k4Y4EOEYGHVNbN+NhOexKrhOqld98P67RNVvc9eFAFSHt+iJPevhYzhVPvxam1TNEamEDAYJ0THieYP8nEh8XdG4KxAk9EfrB6V/cmVyYvr4ezvJYDX1/WW/RDSuDNXI5Cc28bBYWRbrQABDm1RaR3Cq8CjlUer9TebPSXbj7YFMzOzvM/VZ+XbAeWO9SnIRU6HsTrEMGFDJPJPJy93XbtzW11zvu0rUOdM0yOhDgokr03Nx0iOge8n4qUw6sQaTIoTyaZi9IQRshW5vKcR5Nff9WPROVTMHtb2TtMFWgczdAQKEG4IXIaHZkSFSxtIlisE8MNzWR1DJgtMlAd4rt73pFfkUoONxQ6+KB3HwVNdIL6PP88GV1dCdMlFYOsp8oWQQU6y+0yCpJPWqI1sRpVwxCEEl3hRvv/GJRWWgZASqSycwvKmKmk5fcMylz7IVgvDPUGzIyP3/79LCC0KuPHqIAW95ynQw9Taoa38xCASR4hwYh3bhXwt7/cEiA8jb9vbvbGPtWJqJKg9CWUspmGjRcpagPsdpmpul+1w92VV+PGK0qTlLVfbISGjV261uNcirETnraeYv4mdDJmkWgOUJ0z752il13diReiqm8JslDV2FFwzpzhFUv4JGaXgeKaCQxKzO4gOZ/0yQAw1VTTg1S9rUlJuU80lwDO/DzaJuRBiz5K3C//u2x2xdKgOC263t97l7qcCLK8fZTNQKkPiOKoO6phPEVJRGMYcvV8OLobFJ4YEaKz1s+PvoDQViQ7c0s3wXxfRjmWSV1OVkV5wDzjGf0XZoaZMa3nWj81aMyuq7e9ExgkLIJ2l1SWVytSPWuOkyAIBzMThU+g6qvT4skK+7BCFF1JbxvB2AdAKbIdF9YDywc3s3V5MiFfkgV++O6p9KuozhdLAkdgMW1l7giSJ2kBGHetrwYuSSI="};
 const $=i=>document.getElementById(i);
 const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let PW=null;  // 解鎖後留在記憶體,給盤中報價 q.json 解密用(不另存)
@@ -136,6 +140,21 @@ async function rt(){  // 戰情室才有 #rt;q.json 由本機 quotes.py 盤中�
 const nf=(x,d=0)=>x.toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
 const sg=(x,d=0)=>(x>0?"+":x<0?"-":"")+nf(Math.abs(x),d), cl=x=>x>0?"up":x<0?"dn":"";
 const pc=(a,b,d)=>b?sg(a/b*100,d)+"%":"—";  // 成本 0 不除
+// 各檔互動長條:戰情室的資料由 q.json(盤中 API)每 60 秒或按「立即更新」刷新,index 只用收盤價
+let MET="d",SEL=null;
+const MN={d:["今日損益",v=>sg(v)],c:["漲跌%",v=>sg(v,2)+"%"],p:["未實現損益",v=>sg(v)]};
+const merge=O=>Object.values(O.reduce((m,o)=>{const x=m[o.h.code];  // 券商檔同代號分批(如 2330 570+10 股)合成一條
+  m[o.h.code]=x?{h:{...x.h,sh:x.h.sh+o.h.sh,cost:x.h.cost+o.h.cost},v:x.v+o.v,p:x.p+o.p,d:x.d+o.d,c:x.c}:o;return m},{}));
+function bars(O){
+  const k=MET,A=O.filter(o=>k==="p"||o.h.y).sort((a,b)=>b[k]-a[k]);
+  if(!A.length)return '<p class="note">尚無昨收,無法畫今日長條</p>';
+  const lo=Math.min(0,...A.map(o=>o[k])),hi=Math.max(0,...A.map(o=>o[k])),sp=(hi-lo)||1,z=-lo/sp*100;
+  return A.map(o=>{const v=o[k],w=Math.abs(v)/sp*100,c=cl(v);
+    return `<div class="hb hbx${SEL===o.h.code?" on":""}" role="button" tabindex="0" aria-pressed="${SEL===o.h.code}" data-c="${o.h.code}">`+
+      `<div class="hl">${o.h.code}<small>${o.h.name}</small></div><div class="ht" aria-hidden="true">${z>0&&z<100?`<i style="left:${z}%"></i>`:""}`+
+      `<b class="${c}" style="left:${v>=0?z:z-w}%;width:${Math.max(w,.8)}%"></b></div><div class="hv ${c}">${MN[k][1](v)}</div></div>`}).join("");
+}
+const det=o=>o?`<b>${o.h.code} ${o.h.name}</b>:現價 ${nf(o.h.px,2)} · 漲跌 ${o.h.y?sg(o.c,2)+"%":"—"} · 今日 ${o.h.y?sg(o.d):"—"} · 未實現 ${sg(o.p)}(${pc(o.p,o.h.cost,1)}) · 市值 ${nf(o.v)}`:"點長條看該檔明細";
 function live(){
   const el=$("live"),H=JSON.parse($("hd").textContent);
   let T={v:0,c:0,p:0,d:0},R="";const Y=H.rows.some(h=>h.y);  // 全都沒昨收 → 今日損益 —
@@ -148,18 +167,27 @@ function live(){
       `<td class="n">${nf(px,2)}${q?"":"*"}</td><td class="n ${cl(chg)}">${y?sg(chg,2)+"%":"—"}</td><td class="n ${cl(dd)}">${y?sg(dd):"—"}</td>`+
       `<td class="n">${nf(v)}</td><td class="n ${cl(pnl)}">${sg(pnl)}</td><td class="n ${cl(pnl)}">${pc(pnl,h.cost,2)}</td></tr>`;
   }
-  const C=H.rows.map(h=>{const v=h.sh*h.px,tax=h.code.startsWith("00")?0.001:0.003,p=v-Math.floor(v*0.001425)-Math.floor(v*tax)-h.cost,
-      d=h.y?h.sh*(h.px-h.y):0,c=h.y?(h.px-h.y)/h.y*100:0;return{h,v,p,d,c}}).sort((a,b)=>b.v-a.v).map(o=>
+  const O=H.rows.map(h=>{const v=h.sh*h.px,tax=h.code.startsWith("00")?0.001:0.003,p=v-Math.floor(v*0.001425)-Math.floor(v*tax)-h.cost,
+      d=h.y?h.sh*(h.px-h.y):0,c=h.y?(h.px-h.y)/h.y*100:0;return{h,v,p,d,c}});
+  const C=O.slice().sort((a,b)=>b.v-a.v).map(o=>
     `<div><div class="r1"><span><b>${o.h.code}</b> ${o.h.name}</span><span>${nf(o.h.px,2)}${o.h.tw?"":"*"} <span class="${cl(o.c)}">${o.h.y?sg(o.c,2)+"%":"—"}</span></span></div>`+
     `<div class="r2"><span><small>今日</small> <b class="${cl(o.d)}">${o.h.y?sg(o.d):"—"}</b></span><span><small>未實現</small> <b class="${cl(o.p)}">${sg(o.p)}</b> <small class="${cl(o.p)}">${pc(o.p,o.h.cost,1)}</small></span></div>`+
     `<div class="r1"><small>${o.h.blk} · ${nf(o.h.sh)} 股 · 均 ${nf(o.h.cost/o.h.sh,2)}</small><small>市值 ${nf(o.v)}</small></div></div>`).join("");
   el.innerHTML=`<h2>${H.rt?"即時損益":"收盤損益"}</h2><p class="note">${H.rt?"即時價":"收盤價"} ${H.at||"未取得,顯示券商檔價格"}(證交所) · 持股 ${H.asof} 券商檔 · * 為券商價</p>`+
     `<div class="tiles"><div><small>今日損益</small><b class="${cl(T.d)}">${Y?sg(T.d):"—"}</b></div><div><small>未實現損益</small><b class="${cl(T.p)}">${sg(T.p)}</b><em>${pc(T.p,T.c,2)}</em></div>`+
     `<div><small>市值</small><b>${nf(T.v)}</b><em>成本 ${nf(T.c)}</em></div></div>`+
+    `<p class="cap">各檔長條</p><div class="seg">${Object.keys(MN).map(k=>`<button type="button" data-m="${k}" aria-pressed="${k===MET}">${MN[k][0]}</button>`).join("")}`+
+    `${$("rt")?'<button type="button" data-r="1">立即更新</button>':""}</div>`+
+    `<div class="hbs">${bars(merge(O))}</div><p class="note" aria-live="polite">${det(merge(O).find(o=>o.h.code===SEL))}</p>`+
     `<details class="full" id="cd"><summary>各檔明細(${H.rows.length} 檔)</summary><div class="cards">${C}</div></details>`+
     `<details class="full"><summary>完整表格</summary><div class="tw"><table><tr><th>標的</th><th>區塊</th><th class="n">股數</th><th class="n">均價</th><th class="n">現價</th><th class="n">漲跌</th><th class="n">今日損益</th><th class="n">市值</th><th class="n">未實現損益</th><th class="n">報酬率</th></tr>${R}`+
     `<tr><th colspan="6">合計(成本 ${nf(T.c)})</th><th class="n ${cl(T.d)}">${Y?sg(T.d):"—"}</th><th class="n">${nf(T.v)}</th><th class="n ${cl(T.p)}">${sg(T.p)}</th><th class="n ${cl(T.p)}">${pc(T.p,T.c,2)}</th></tr></table></div></details>`;
   $("cd").open=matchMedia("(min-width:641px)").matches;  // 手機收合,風險卡才進得了首屏
+  el.onclick=e=>{const t=e.target.closest("[data-m],[data-r],[data-c]");if(!t)return;
+    if(t.dataset.m){MET=t.dataset.m;live();el.querySelector(`[data-m="${MET}"]`).focus()}
+    else if(t.dataset.r){t.disabled=true;t.textContent="更新中…";rt().finally(live)}
+    else{const c=t.dataset.c;SEL=SEL===c?null:c;live();const n=el.querySelector(`[data-c="${c}"]`);if(n)n.focus()}};
+  el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.c){e.preventDefault();e.target.click()}};
 }
 
 function show(h){

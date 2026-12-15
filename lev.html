@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme:dark)">
+<title>每日複盤</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f2;--card:#fff;--ink:#2b2a28;--mute:#69655e;--line:#e4e1da;--up:#c62822;--dn:#0f7a40;--acc:#0054a7;--on-acc:#fff;--th:#eef2f6}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--card:#1d1f22;--ink:#e6e4df;--mute:#a8a49c;--line:#2f3236;--up:#ff6b61;--dn:#4fcf8a;--acc:#6aa8ff;--on-acc:#10151c;--th:#24282d}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*{box-sizing:border-box}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Microsoft JhengHei","PingFang TC",sans-serif}
+#gate{min-height:100vh;display:grid;place-items:center;padding:16px}
+#gate form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;width:100%;max-width:340px}
+#gate h1{font-size:20px;margin:0 0 4px}#gate p{color:var(--mute);margin:0 0 16px;font-size:13px}
+#gate input[type=password]{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#gate button{margin-top:12px;width:100%;min-height:48px;padding:10px;font-size:15px;border:0;border-radius:8px;background:var(--acc);color:var(--on-acc);cursor:pointer}
+#gate button:disabled{opacity:.6;cursor:default}
+#gate label{display:flex;gap:6px;align-items:center;min-height:44px;margin-top:6px;font-size:13px;color:var(--mute)}
+#gate.busy input,#gate.busy label,#gate.busy button{display:none}
+#err{color:var(--up);font-size:13px;min-height:1.2em;margin-top:8px}
+header .top{display:flex;justify-content:space-between;align-items:baseline;max-width:1100px;margin:auto;padding:10px 16px 0}
+header .top small{color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:auto;padding:8px 16px 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card)}
+nav a[aria-current]{background:var(--th);border-color:var(--acc);color:var(--acc);font-weight:600}
+nav a.ext{position:sticky;right:0;margin-left:auto;border-color:var(--acc);color:var(--acc);box-shadow:-10px 0 8px var(--bg),14px 0 0 var(--bg)}
+main{max-width:1100px;margin:auto;padding:8px 16px 48px}
+main>h1{display:none}
+.alert{margin:10px 0 0;padding:8px 12px;border:1px solid var(--up);border-left-width:4px;border-radius:10px;background:var(--card);font-size:13px;line-height:1.45}
+.alert blockquote{margin:0;padding:0;border:0;color:var(--ink)}.alert p{margin:0}
+#app>.alert{max-width:1068px;margin:10px auto 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px 12px;margin:14px 0;scroll-margin-top:64px}
+h2{font-size:18px;margin:12px 0 8px}h3{font-size:15px;margin:16px 0 6px;color:var(--acc)}
+.note{margin:2px 0 6px;font-size:12px;line-height:1.45;color:var(--mute)}
+.tw{overflow-x:auto;margin:8px 0;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:3.5em}
+th{background:var(--th);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tw tr:nth-child(even) td{background:color-mix(in srgb,var(--th) 45%,transparent)}
+.tw td:first-child,.tw th:first-child{position:sticky;left:0;background:var(--card);z-index:1}
+.tw th:first-child{background:var(--th)}
+.tw tr:nth-child(even) td:first-child{background:color-mix(in srgb,var(--th) 45%,var(--card))}
+.up{color:var(--up)}.dn{color:var(--dn)}
+blockquote{margin:8px 0;padding:6px 12px;border-left:3px solid var(--line);color:var(--mute);font-size:13px}
+img{max-width:100%;height:auto;display:block;margin:10px auto;border-radius:6px;background:#fff}
+ul{padding-left:20px}
+.cap{margin:14px 0 2px;font-size:13px;font-weight:600;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.tiles>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.tiles small{display:block;color:var(--mute)}.tiles b{font-size:18px;font-variant-numeric:tabular-nums}
+details{margin:6px 0 12px}summary{cursor:pointer;font-size:13px;color:var(--acc)}
+details.full{margin:0}
+details.full>summary{min-height:44px;display:flex;align-items:center;gap:6px;font-size:14px;border-top:1px dashed var(--line);margin-top:8px;list-style:none}
+details.full>summary::-webkit-details-marker{display:none}
+details.full>summary::before{content:"▸"}details.full[open]>summary::before{content:"▾"}
+.tiles em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.hbs{margin:4px 0 10px}
+.hb{display:grid;grid-template-columns:minmax(6.5em,34%) 1fr auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.hl{font-size:14px;line-height:1.25;overflow:hidden}.hl small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht{position:relative;height:14px;background:var(--th);border-radius:3px}
+.ht i{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.ht b{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--mute)}
+.ht b.up{background:var(--up)}.ht b.nu{background:var(--acc)}.ht b.dn{background:var(--dn)}
+.hv{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.5em}
+.pb{margin:10px 0}.pbh{display:flex;justify-content:space-between;font-weight:600}
+.pbt{height:12px;background:var(--th);border-radius:6px;overflow:hidden;margin:4px 0}.pbt b{display:block;height:100%;background:var(--acc)}
+.pb small{color:var(--mute);font-size:12px}
+.lst>div{display:grid;grid-template-columns:4.2em 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.lst small{display:block;font-size:12px;color:var(--mute)}.lst .d{font-weight:600;font-variant-numeric:tabular-nums}.lst b{font-variant-numeric:tabular-nums}
+.lst span{min-width:0;overflow-wrap:anywhere}
+.hero{border:2px solid;border-radius:14px;padding:12px 14px;margin:10px 0}
+.hh{display:flex;align-items:baseline;gap:8px}.hh b{font-size:44px;line-height:1}.hh small{color:var(--mute)}
+.lv{color:#1d1d1b;font-weight:700;border-radius:8px;padding:2px 10px;font-size:15px;align-self:center}
+.ha{font-size:17px;font-weight:600;margin:8px 0 4px}
+.gauge{margin:10px 0}.gh{display:flex;justify-content:space-between;align-items:baseline}.gh b{font-size:26px}.gh small{font-size:13px;color:var(--mute)}
+.gt{position:relative;height:12px;border-radius:6px;margin:6px 0 2px;background:linear-gradient(90deg,#3aa76d 0 30%,#e0b33a 30% 55%,#e8783a 55% 75%,#d0312d 75%)}
+.gt i{position:absolute;top:-4px;width:4px;height:20px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.gl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:8px 0}
+.cards>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cards .r1,.cards .r2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cards .r1 small,.cards .r2 small{color:var(--mute);font-size:12px}.cards .r2{margin-top:2px;font-variant-numeric:tabular-nums}
+.cards .r2 b{font-size:16px}
+footer{max-width:1100px;margin:auto;padding:0 16px 40px;text-align:center}
+#lock{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--mute);font-size:14px;cursor:pointer}
+@media (max-width:640px){
+ body{font-size:16px}
+ main{padding:4px 10px 24px}
+ section{padding:2px 12px 10px;border-radius:10px}
+ header .top{padding:8px 12px 0}nav{padding:6px 12px 8px}
+ #app>.alert{margin:8px 10px 0}
+ .tiles{grid-template-columns:repeat(3,1fr);gap:6px}.tiles>div{padding:6px 8px}.tiles b{font-size:17px}.tiles small,.tiles em{font-size:12px}
+ td:first-child{white-space:nowrap}
+ table{font-size:12px}
+}
+</style></head><body>
+<noscript><p style="padding:16px">此頁需要啟用 JavaScript 才能解密。</p></noscript>
+<div id="gate"><form id="f">
+<h1>每日複盤</h1><p>建置 2026-12-15 13:40</p>
+<input type="password" id="pw" placeholder="密碼" aria-label="密碼" autocomplete="current-password" autofocus>
+<label><input type="checkbox" id="rm">在這台裝置記住</label>
+<button>解鎖</button><div id="err" role="alert"></div></form></div>
+<div id="app" hidden></div>
+<script>
+const P={"s": "hozC4L0eQedZZYYZ9lgrxw==", "i": "Wjasv88NVtx+2JD2", "c": "Swy++jC680fvmeVSyb126qfQduShUwb7n8yHHOevWeCuooN/ahNrCcBGxrjRaK9vkS3q8tAfxETqsipYrkj+BmViFMCTtFCx7TSmTkUhbB2AF3AQ/VZ5rYUvbpl9Zm/YUq0ssRupV1kBV47tpBAIIYwiqHIIseBlGi0+efTuPgEP11zqtyy1dG3gfCf1EQj+r1qAAj8wh+xtUDoN3967+XIozK8VPYd3MQR2Xs+VVjkLxcwsZe0XEgVp/7Qx39PwYKEeSTpsVzPnC1M1BrTJtXbEC05XDdjZm25doATxQxf/2KU71j5cCwo7Rg6Ll/vP7mE7Wtq+4G/jpXs8KsIdOBjbCMC4nlylJNyArCGmoIkoK4xCzX8DzYiT9+KVTF6MCZ3dFNlkgapYvjaHIrrmXkid9Kz5qcDIJBip//PGK0WxEF1RGpNwxkK/cTEERpB/AnENdYchB92yhxoLuTNTQLl+rM8cjLvaOXiA0fDOtQ5pf0uC1sjhRYBr1W8vcd9OI+Hk0odVDDGnlVdLAUmxMu3YkYyJo+ilYRORAuAmG4VogAEomhiN6aIsrXjUC+RoKiSe06fn3zIZZD+hCkZbtuiN0l6lRa+71TX/WhE4uzukbJZ9i50DlFISyuP+jivofpY6XhUy3wl05Nn5/oMX2ItVhTFw2FIOiTlwz5qOtFR6BXzG9LGEV2UFYE/pO6J5glI5Fz3dF8rqBhhvXMe6NKlId/JsisSRqFqbZQrYl0mRAS5sqwQ0YeM8CAhXbZymtfts+Hs+a5/DzxadDwLqnaRXkrF1e/48YudQ4d0S0v+rWE/PvspdE6p+nUcu8VHl/+xl7uoYeX938alshZd8emzSPkdJr2RJ7yC5tQRhLiR73hjcJYcyHlwucfhs/3J9VyaUpTq8ZnI6zQtobSAgrOCf4Utunp4TDcaVnrcfp2pwsl0XrDnqW1SbapEkYTU5J9lYT0ou+P629ui2R81GwVKo8kGw7wl2cG9I1/Bjnsr61cePcL/MUPZfYFi+CIL0F3QoZbxwrSWJb2Zub9g1J5om6K/5ZDr3wWnQxdb+ZADwQJooDkHZvETn1iV9ap9MSxdtfDwLt4fDcdfqOt4ag1VvMeL6/lBzAsY9bkTwGqK9ONXhAUYdsZ/+9RCxr0LmkxcPaRSLL90zGhN2T2ug82AfJjpjailE2xxs7OHPP51WCvzTRCeJLS4cRUMrORAdjxXIeEFV82kSLXEJR7eUA00xP6DXSdpfQMiuwUDYqW67gm9x4tu3YJeHu14OPbDW7amYSsPitD8Ri4ky/GNxofTSFllcwRe0A5OERImYe/G5YJVuBZypSu+wDsjrpEeue2icRPe+zTFPdPn+2Vg7vB9atxwEIJGVt76mKsqwsjUJ5IkT4wQtl2nun33WLsVg+OPSUSJ4bM0Be8NO4a48rxLGS2Ne0mG0D7pisoZnjZMmIGz1YXBH03gcqIVmbFVpNvQQto+J63qgApsRbOCWz9wpUTMtCMA="};
+const $=i=>document.getElementById(i);
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let PW=null;  // 解鎖後留在記憶體,給盤中報價 q.json 解密用(不另存)
+async function open_(pw,p=P){
+  const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b(p.s),iterations:310000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b(p.i)},key,b(p.c)));
+  return t;
+}
+async function rt(){  // 戰情室才有 #rt;q.json 由本機 quotes.py 盤中每 5 分鐘推
+  const el=$("rt");if(!el||!PW)return;
+  let d;
+  try{const r=await fetch("q.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;d=JSON.parse(await open_(PW,await r.json()))}
+  catch(e){el.innerHTML='<h2>盤中即時</h2><p class="note">尚無盤中報價(非交易時段或尚未更新)</p>';return}
+  const I=d.idx,today=new Date().toLocaleDateString("sv").split("-").join(""),fresh=I.date===today,ch=I.y?(I.p-I.y)/I.y*100:0;
+  if(fresh){const H=JSON.parse($("hd").textContent);H.rows=d.rows;H.at="盤中 "+I.time;H.rt=1;$("hd").textContent=JSON.stringify(H);live()}
+  const L=d.lines.map(s=>{const g=(I.p-s.le)/s.le*100;return `<tr><td>第 ${s.id} 段 ≦</td><td class="n">${nf(s.le)}</td><td class="n">${g<=0?"<b>盤中已觸及</b>":"還差 "+nf(g,2)+"%"}</td></tr>`}).join("")+
+    (d.cancel?`<tr><td>取消線 ≧</td><td class="n">${nf(d.cancel)}</td><td class="n">${I.p>=d.cancel?"<b>盤中已達</b>":"還差 "+nf((d.cancel-I.p)/I.p*100,2)+"%"}</td></tr>`:"");
+  const B=d.basket.map(x=>{const c=x.p&&x.y?(x.p-x.y)/x.y*100:0;return `<tr><td>${x.code}<br><small>${x.name}</small></td><td class="n">${x.p?nf(x.p,2):"無報價"}</td><td class="n ${cl(c)}">${x.p&&x.y?sg(c,2)+"%":"—"}</td></tr>`}).join("");
+  el.innerHTML=`<h2>盤中即時</h2><p class="note">證交所 MIS · ${fresh?"":"最近一筆 "+I.date+" "}${I.time} · 本機每 5 分鐘更新 · 觸價以收盤判定,盤中僅供參考</p>`+
+    `<div class="tiles"><div><small>加權指數</small><b class="${cl(ch)}">${nf(I.p,2)}</b><em class="${cl(ch)}">${sg(I.p-I.y,2)} / ${sg(ch,2)}%</em></div>`+
+    `<div><small>昨收</small><b>${nf(I.y,2)}</b></div><div><small>資料時間</small><b>${I.time}</b></div></div>`+
+    `<div class="tw"><table><tr><th>觸價線</th><th class="n">點位</th><th class="n">距離</th></tr>${L}</table></div>`+
+    (B?`<div class="tw"><table><tr><th>高息組合</th><th class="n">現價</th><th class="n">漲跌</th></tr>${B}</table></div>`:"");
+}
+const nf=(x,d=0)=>x.toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(x,d=0)=>(x>0?"+":x<0?"-":"")+nf(Math.abs(x),d), cl=x=>x>0?"up":x<0?"dn":"";
+const pc=(a,b,d)=>b?sg(a/b*100,d)+"%":"—";  // 成本 0 不除
+function live(){
+  const el=$("live"),H=JSON.parse($("hd").textContent);
+  let T={v:0,c:0,p:0,d:0},R="";const Y=H.rows.some(h=>h.y);  // 全都沒昨收 → 今日損益 —
+  for(const h of H.rows){
+    const q=h.tw,px=h.px,y=h.y,v=h.sh*px;
+    const tax=h.code.startsWith("00")?0.001:0.003,net=v-Math.floor(v*0.001425)-Math.floor(v*tax),pnl=net-h.cost;
+    const dd=y?h.sh*(px-y):0,chg=y?(px-y)/y*100:0;
+    T.v+=v;T.c+=h.cost;T.p+=pnl;T.d+=dd;
+    R+=`<tr><td>${h.code}<br><small>${h.name}</small></td><td>${h.blk}</td><td class="n">${nf(h.sh)}</td><td class="n">${nf(h.cost/h.sh,2)}</td>`+
+      `<td class="n">${nf(px,2)}${q?"":"*"}</td><td class="n ${cl(chg)}">${y?sg(chg,2)+"%":"—"}</td><td class="n ${cl(dd)}">${y?sg(dd):"—"}</td>`+
+      `<td class="n">${nf(v)}</td><td class="n ${cl(pnl)}">${sg(pnl)}</td><td class="n ${cl(pnl)}">${pc(pnl,h.cost,2)}</td></tr>`;
+  }
+  const C=H.rows.map(h=>{const v=h.sh*h.px,tax=h.code.startsWith("00")?0.001:0.003,p=v-Math.floor(v*0.001425)-Math.floor(v*tax)-h.cost,
+      d=h.y?h.sh*(h.px-h.y):0,c=h.y?(h.px-h.y)/h.y*100:0;return{h,v,p,d,c}}).sort((a,b)=>b.v-a.v).map(o=>
+    `<div><div class="r1"><span><b>${o.h.code}</b> ${o.h.name}</span><span>${nf(o.h.px,2)}${o.h.tw?"":"*"} <span class="${cl(o.c)}">${o.h.y?sg(o.c,2)+"%":"—"}</span></span></div>`+
+    `<div class="r2"><span><small>今日</small> <b class="${cl(o.d)}">${o.h.y?sg(o.d):"—"}</b></span><span><small>未實現</small> <b class="${cl(o.p)}">${sg(o.p)}</b> <small class="${cl(o.p)}">${pc(o.p,o.h.cost,1)}</small></span></div>`+
+    `<div class="r1"><small>${o.h.blk} · ${nf(o.h.sh)} 股 · 均 ${nf(o.h.cost/o.h.sh,2)}</small><small>市值 ${nf(o.v)}</small></div></div>`).join("");
+  el.innerHTML=`<h2>${H.rt?"即時損益":"收盤損益"}</h2><p class="note">${H.rt?"即時價":"收盤價"} ${H.at||"未取得,顯示券商檔價格"}(證交所) · 持股 ${H.asof} 券商檔 · * 為券商價</p>`+
+    `<div class="tiles"><div><small>今日損益</small><b class="${cl(T.d)}">${Y?sg(T.d):"—"}</b></div><div><small>未實現損益</small><b class="${cl(T.p)}">${sg(T.p)}</b><em>${pc(T.p,T.c,2)}</em></div>`+
+    `<div><small>市值</small><b>${nf(T.v)}</b><em>成本 ${nf(T.c)}</em></div></div>`+
+    `<details class="full" id="cd"><summary>各檔明細(${H.rows.length} 檔)</summary><div class="cards">${C}</div></details>`+
+    `<details class="full"><summary>完整表格</summary><div class="tw"><table><tr><th>標的</th><th>區塊</th><th class="n">股數</th><th class="n">均價</th><th class="n">現價</th><th class="n">漲跌</th><th class="n">今日損益</th><th class="n">市值</th><th class="n">未實現損益</th><th class="n">報酬率</th></tr>${R}`+
+    `<tr><th colspan="6">合計(成本 ${nf(T.c)})</th><th class="n ${cl(T.d)}">${Y?sg(T.d):"—"}</th><th class="n">${nf(T.v)}</th><th class="n ${cl(T.p)}">${sg(T.p)}</th><th class="n ${cl(T.p)}">${pc(T.p,T.c,2)}</th></tr></table></div></details>`;
+  $("cd").open=matchMedia("(min-width:641px)").matches;  // 手機收合,風險卡才進得了首屏
+}
+
+function show(h){
+  const a=$("app");a.innerHTML=h;a.hidden=false;$("gate").remove();
+  live();
+  a.querySelectorAll("table").forEach(t=>{if(t.parentElement.classList.contains("tw"))return;const w=document.createElement("div");w.className="tw";t.before(w);w.append(t)});
+  a.querySelectorAll(".tw").forEach(w=>{w.tabIndex=0;w.setAttribute("role","region");w.setAttribute("aria-label","可橫向捲動的表格")});
+  a.querySelectorAll("td,th").forEach(c=>{
+    const t=c.textContent.trim();
+    if(/^[+\-]?[\d,.]+%?$/.test(t)||/^[+\-][\d,.]/.test(t))c.classList.add("n");
+    if(c.tagName==="TD"&&!/^[+-]0(\.0+)?%?$/.test(t)){if(/^\+\d/.test(t))c.classList.add("up");else if(/^-\d/.test(t))c.classList.add("dn");}
+  });
+  const lk=$("lock");if(lk)lk.onclick=()=>{try{localStorage.removeItem("pfpw")}catch(e){}location.reload()};
+  const nv=a.querySelector("nav"),secs=[...a.querySelectorAll("main>section[id]")];
+  if(nv&&"IntersectionObserver" in window){
+    const vis=new Set();
+    const io=new IntersectionObserver(es=>{
+      es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));
+      const cur=secs.find(s=>vis.has(s));if(!cur)return;  // 同時有多段在視窗上緣時,取最上面那段
+      nv.querySelectorAll("a").forEach(l=>{
+        if(l.getAttribute("href")!=="#"+cur.id){l.removeAttribute("aria-current");return}
+        if(l.hasAttribute("aria-current"))return;
+        l.setAttribute("aria-current","true");
+        nv.scrollLeft=l.offsetLeft-(nv.clientWidth-l.offsetWidth)/2;  // 不用 scrollIntoView:會打斷頁面正在進行的平滑捲動
+      });
+    },{rootMargin:"-64px 0px -60% 0px"});
+    secs.forEach(s=>io.observe(s));
+  }
+  if(location.hash)try{document.querySelector(location.hash).scrollIntoView()}catch(e){}
+  if($("rt")){rt();setInterval(()=>{if(!document.hidden)rt()},60000)}
+}
+async function go(pw,remember){
+  let h;
+  try{h=await open_(pw)}
+  catch(e){try{localStorage.removeItem("pfpw")}catch(_){}return false}  // 只有解密失敗才算密碼錯
+  PW=pw;if(remember)try{localStorage.setItem("pfpw",pw)}catch(e){}
+  try{show(h)}
+  catch(e){const a=$("app"),g=$("gate"),p=document.createElement("p");a.hidden=false;if(g)g.remove();
+    p.className="alert";p.textContent="頁面渲染失敗:"+(e&&e.message||e);a.prepend(p)}
+  return true
+}
+const gate=$("gate"),err=$("err"),btn=gate.querySelector("button");
+$("f").onsubmit=async e=>{e.preventDefault();
+  btn.disabled=true;btn.textContent="解密中…";err.textContent="";
+  if(!await go($("pw").value,$("rm").checked)){btn.disabled=false;btn.textContent="解鎖";err.textContent="密碼錯誤";$("pw").select()}};
+(async()=>{
+  const pv=$("pv");if(pv){show(pv.innerHTML);return}
+  if(!(window.crypto&&crypto.subtle)){btn.disabled=true;err.textContent="此瀏覽器環境無法解密(需 HTTPS 或較新的瀏覽器)";return}
+  let s=null;try{s=localStorage.getItem("pfpw")}catch(e){}
+  if(!s)return;
+  gate.classList.add("busy");err.textContent="解密中…";
+  if(!await go(s,false)){gate.classList.remove("busy");err.textContent="已儲存的密碼失效,請重新輸入";$("pw").focus()}
+})();
+</script></body></html>
